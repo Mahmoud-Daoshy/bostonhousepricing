@@ -1,3 +1,151 @@
-<h1>
-Hello World    
-</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boston House Price Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 30px;
+      color: #222;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 28px;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin-top: 0;
+      font-size: 24px;
+      text-align: center;
+      color: #1f2937;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #374151;
+    }
+    input[type="text"],
+    input[type="number"] {
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .actions {
+      margin-top: 22px;
+      text-align: center;
+    }
+    button {
+      background-color: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1d4ed8;
+    }
+    .result {
+      margin-top: 22px;
+      padding: 14px;
+      border-radius: 6px;
+      background-color: #ecfdf5;
+      color: #065f46;
+      font-weight: bold;
+      text-align: center;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Boston House Price Prediction</h1>
+
+    <form action="{{ url_for('predict') }}" method="post">
+      <div class="grid">
+        <div class="field">
+          <label for="crim">CRIM</label>
+          <input type="text" id="crim" name="crim" placeholder="e.g. 0.00632" required />
+        </div>
+        <div class="field">
+          <label for="zn">ZN</label>
+          <input type="text" id="zn" name="zn" placeholder="e.g. 18.0" required />
+        </div>
+        <div class="field">
+          <label for="indus">INDUS</label>
+          <input type="text" id="indus" name="indus" placeholder="e.g. 2.31" required />
+        </div>
+        <div class="field">
+          <label for="chas">CHAS</label>
+          <input type="text" id="chas" name="chas" placeholder="e.g. 0.0" required />
+        </div>
+        <div class="field">
+          <label for="nox">NOX</label>
+          <input type="text" id="nox" name="nox" placeholder="e.g. 0.538" required />
+        </div>
+        <div class="field">
+          <label for="rm">RM</label>
+          <input type="text" id="rm" name="rm" placeholder="e.g. 6.575" required />
+        </div>
+        <div class="field">
+          <label for="age">AGE</label>
+          <input type="text" id="age" name="age" placeholder="e.g. 65.2" required />
+        </div>
+        <div class="field">
+          <label for="dis">DIS</label>
+          <input type="text" id="dis" name="dis" placeholder="e.g. 4.09" required />
+        </div>
+        <div class="field">
+          <label for="rad">RAD</label>
+          <input type="text" id="rad" name="rad" placeholder="e.g. 1.0" required />
+        </div>
+        <div class="field">
+          <label for="tax">TAX</label>
+          <input type="text" id="tax" name="tax" placeholder="e.g. 296.0" required />
+        </div>
+        <div class="field">
+          <label for="ptratio">PTRATIO</label>
+          <input type="text" id="ptratio" name="ptratio" placeholder="e.g. 15.3" required />
+        </div>
+        <div class="field">
+          <label for="b">B</label>
+          <input type="text" id="b" name="b" placeholder="e.g. 396.9" required />
+        </div>
+        <div class="field">
+          <label for="lstat">LSTAT</label>
+          <input type="text" id="lstat" name="lstat" placeholder="e.g. 4.98" required />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit">Predict</button>
+      </div>
+    </form>
+
+    {% if prediction_text %}
+      <div class="result">{{ prediction_text }}</div>
+    {% endif %}
+  </div>
+</body>
+</html>
